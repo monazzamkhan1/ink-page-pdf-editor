@@ -98,6 +98,12 @@
           "Use Remove PDF for the current editor document, the merge removal controls for the retained merge list, Forget saved images for reusable assets, or Clear all local data for this site's saved workspace. Deleting site data does not remove PDFs already downloaded to your computer. You can also use your browser's site-data settings.",
           "Keep originals and inspect downloaded results. Processing may fail for malformed files, unsupported features or browser memory limits. A visual signature is an image or text mark, not identity verification or a cryptographic signing service. Your own rights to access, share and modify a document remain your responsibility."
         ]
+      },
+      {
+        "heading": "Local OCR processing",
+        "paragraphs": [
+          "PDF OCR and Image OCR load bundled Tesseract engine and language data from this website, then recognize text inside a browser worker. Document and image contents are not uploaded to an OCR API. Results stay in page memory until copied or downloaded; OCR models may also be held in the browser HTTP cache. OCR runs do not save document contents in a new persistent OCR workspace."
+        ]
       }
     ]
   },
@@ -231,7 +237,7 @@
       },
       {
         "q": "Can I turn a scan into searchable text?",
-        "a": "Not in this release. Text export reads an existing PDF text layer. Scanned or image-only PDFs need OCR, which is not implemented. PDF-to-Word and PDF-to-Excel conversion are also not offered as working tools."
+        "a": "PDF OCR and Image OCR recognize printed English or Urdu into editable text that you can copy or download as TXT. They do not create a searchable replacement PDF. PDF to text reads an existing text layer. Word and Excel conversion are not offered."
       },
       {
         "q": "Will compression always make a PDF smaller?",
@@ -441,7 +447,7 @@
         "heading": "Quality and compatibility",
         "paragraphs": [
           "Direct extraction preserves the original PDF page contents and selectable text when the source supports copying. Incompatible or encrypted sources may need image recovery, which changes text selection and interactive elements. The result should be reviewed like any rebuilt PDF.",
-          "The tools do not perform OCR, remove opening passwords or convert a PDF into an editable Word document. For a scanned document, extracting a page keeps the scan; it does not turn the printed words into a text layer."
+          "Split and extract do not perform OCR, remove opening passwords or convert a PDF into an editable Word document. Use the separate PDF OCR tool for text recognition. For a scanned document, extracting a page keeps the scan; it does not turn the printed words into a text layer."
         ]
       }
     ],
@@ -536,7 +542,7 @@
     "faq": [
       {
         "q": "Why can't I select text in the new PDF?",
-        "a": "The pages contain images. Text recognition requires OCR, which is not included in this release."
+        "a": "The pages contain images. Use the separate Image OCR or PDF OCR tool to recognize printed English or Urdu into editable text."
       },
       {
         "q": "What is the difference between fit and fill?",

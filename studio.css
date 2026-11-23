@@ -5,3 +5,24 @@
 .hero .primary{width:auto}
 
 .row>button{flex:1 1 100px}
+
+/* Dedicated tools: one named workspace, with all controls visible in page flow. */
+.workspace>aside{max-height:none;overflow:visible;position:static}
+.workspace-page .tool-heading{margin-bottom:18px}.workspace-page main{padding-top:22px}
+.page-home .hero{padding:20px 0 26px;gap:42px;grid-template-columns:1.15fr 1fr}
+.page-home .hero h1{font-size:clamp(36px,4vw,51px);letter-spacing:-1.8px;margin:12px 0 18px}
+.page-home .hero p{font-size:15px;max-width:490px;margin-bottom:18px}
+.page-home .hero-art{padding:20px;background:linear-gradient(140deg,#e8f3f4,#e8eef8);transform:rotate(-1deg)}
+.page-home .mini-toolbar{margin-bottom:12px}.page-home .mini-document{min-height:200px;padding:21px}
+.page-home .mini-document i{height:5px;margin:10px 0}.page-home .mini-signature{font-size:25px;padding:7px;margin-top:15px}
+.page-home .mini-chip{margin-top:12px}.page-home .trust-line{margin-top:16px}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 25px}
+.home-shortcuts a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--navy);background:var(--paper);border:1px solid var(--line);padding:17px;border-radius:12px;font-size:13px;font-weight:650;box-shadow:0 3px 10px #17324d05}
+.home-shortcuts a:hover{border-color:var(--teal);transform:translateY(-2px)}.home-shortcuts span{background:#e5f3f3;color:var(--teal);width:32px;height:32px;display:grid;place-items:center;border-radius:9px;font-size:20px}
+.metadata-help{background:var(--paper);padding:13px;border-left:3px solid var(--teal);border-radius:6px;line-height:1.8}
+.ocr-results{margin:24px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}.ocr-results .section-heading{margin:0 0 15px}.ocr-results h2{font-size:20px}.ocr-results p{font-size:12px;color:var(--muted)}#ocrText{width:100%;min-height:310px;font:15px/1.8 ui-monospace,monospace;resize:vertical}
+#ocrControls h2{font-size:18px}#ocrControls progress{width:100%;height:12px;margin-top:18px;accent-color:var(--teal)}#ocrStatus{font-size:12px;margin-top:12px;overflow-wrap:anywhere}
+.ocr-image-preview{border:1px solid var(--line);border-radius:14px;min-height:420px;padding:25px;background:#e7eef3;display:grid;place-items:center}.ocr-image-preview img{max-width:100%;max-height:70vh;object-fit:contain}.ocr-image-preview p{color:#526679;font-size:14px;text-align:center}
+@media(max-width:760px){.page-home .hero{grid-template-columns:1fr;gap:20px;padding:10px 0 22px}.page-home .hero h1{font-size:39px}.page-home .hero-art{display:none}.home-shortcuts{grid-template-columns:1fr 1fr;gap:8px}.home-shortcuts a{padding:12px;font-size:11px;gap:8px}.ocr-results .section-heading{display:block}.ocr-results .row{margin-top:12px}.ocr-image-preview{min-height:260px}.workspace.controls-collapsed>aside{display:none}}
+
+@media(max-width:760px){.section-heading{display:block}.section-heading>p{max-width:none;margin-top:12px}.section-heading h2{max-width:none}.page-home .hero{padding-top:0}}

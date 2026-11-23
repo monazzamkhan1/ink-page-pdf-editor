@@ -54,3 +54,11 @@ Read docs/READINESS.md before advertising. Google rules plus the Public Suffix L
 ## Dependencies
 
 Vendored PDF.js 6.5.438 legacy ESM (Apache-2.0), pdf-lib 1.17.1 (MIT), JSZip 3.10.1 (MIT/GPL dual; used under MIT). Notices retained in vendor/. PDF.js 3.11 scripts retired. PDF eval/scripting and WASM-dependent codecs are disabled; unusual codecs may fail rather than make external calls. TypeScript 5.9.3 is a pinned development checker. Upstream advisory review and known limitations are in docs/READINESS.md.
+
+## November 23 interface and OCR update
+
+Production alias: https://inkpage-tools.vercel.app. The original hostname remains connected. Browser storage belongs to each origin: saved signatures and merge files on the original address stay there and are not automatically transferred.
+
+Tool pages show only their relevant workspace; desktop controls flow with the page instead of a short internal scroll area. The homepage hero is compact, with quick tool shortcuts. PDF metadata help explains title, author, subject and keywords.
+
+PDF OCR and Image OCR use bundled Tesseract.js 6.0.1, core 6.0.0 and English/Urdu trained data, fetched from the same origin. WASM compilation is permitted by wasm-unsafe-eval; JavaScript unsafe-eval stays disabled. Models are loaded on demand; no file contents go to an OCR API. Recognition exports editable TXT, not searchable PDFs, with a 50-page run limit and 8-megapixel render cap. Recognition is approximate, particularly for Urdu and poor scans.
