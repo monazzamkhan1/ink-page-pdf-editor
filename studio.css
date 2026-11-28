@@ -35,3 +35,4 @@
 .edit-region{white-space:pre}.edit-region:focus{background:transparent}
 /* Show a clean page when the caret is outside the document. Guides never export. */
 #editRegions.boxes-hidden .edit-region:not(:focus){border-color:transparent!important;outline:none!important;background:transparent!important}#editRegions .edit-region:focus{outline:1px solid #007e91;border-color:transparent;background:transparent}#editRegions .edit-region::selection{background:#99cce266;color:var(--ink)}
+.edit-size-step{display:flex;gap:8px;align-items:center}.edit-controls .edit-size-step button{width:45px;min-height:32px;margin:0;font-size:20px}

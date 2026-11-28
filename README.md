@@ -84,3 +84,10 @@ Text pages now estimate left/center/right anchoring and expose an explicit Align
 Edited PDF source pages render at up to 300 DPI within a 24 MP / 12000-pixel edge cap. Geometry is rescaled from preview coordinates for export; untouched compatible pages remain copied. Image input retains its original raster detail; upscaling does not reconstruct missing scan detail. Exact original fonts, textured background reconstruction and 99% similarity are not guaranteed.
 
 Validation: synthetic centered Arial bold-italic blue scan matched Arial/bold/italic, center anchoring, exact sampled blue #192d82 and approximately 66.7 pt versus 66 px source font. Edited scan PDF was rendered and visually reviewed. Native 600x700 pt PDF exported as 2500x2917 pixels (300 DPI) with the untouched second page still selectable. 19 automated tests cover regressions including anchors, export scaling and ink colors.
+## Independent word editing fix
+
+Native text runs split into per-word regions using measured advances; OCR uses its actual word bounding boxes, including per-word style matching and ink sampling. Editing, formatting and the font-size minus/plus buttons now affect only the active word/new entry. Unchanged neighboring words are never passed through the replacement renderer. Native measured bounds and OCR recognition remain approximate; inspect the edited word and any longer replacement for overlap.
+
+Ink sampling now weights solid high-contrast strokes over pale anti-alias edges, then takes the most frequent exact RGB inside the selected cluster instead of averaging shades. This avoids the observed light-grey text and subtle color drift.
+
+Validation: synthetic mixed normal/bold PDF and scan changed one word from 7th to 8th. Scan baseline and edited export were reopened using pypdf/Pillow: all differing pixels were confined to the edited word rectangle; all pixels outside it were identical. Selected scan word retained Arial bold, non-italic. Font-size controls and neighbor preservation have regression tests. Original test files and exports are not published.
