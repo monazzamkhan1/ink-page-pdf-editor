@@ -62,3 +62,11 @@ Production alias: https://inkpage-tools.vercel.app. The original hostname remain
 Tool pages show only their relevant workspace; desktop controls flow with the page instead of a short internal scroll area. The homepage hero is compact, with quick tool shortcuts. PDF metadata help explains title, author, subject and keywords.
 
 PDF OCR and Image OCR use bundled Tesseract.js 6.0.1, core 6.0.0 and English/Urdu trained data, fetched from the same origin. WASM compilation is permitted by wasm-unsafe-eval; JavaScript unsafe-eval stays disabled. Models are loaded on demand; no file contents go to an OCR API. Recognition exports editable TXT, not searchable PDFs, with a 50-page run limit and 8-megapixel render cap. Recognition is approximate, particularly for Urdu and poor scans.
+
+## November 28 visual text editing
+
+Edit PDF (/tools/edit-pdf) is isolated from the signature and merge editors. Open text PDFs, scanned PDFs or PNG/JPG/WebP images. Native horizontal PDF text runs are selectable; OCR detects line boxes on the current page for scans/images/rotated content. Replacement text, matched system font, size, estimated color, bold, italic, underline and highlight apply to the selected block. Original embedded fonts are not reconstructed. Color and background estimates can be overridden; photo/patterned backgrounds require careful review. OCR results require correction.
+
+Undo/redo and block restore retain changes while navigating pages; document replacement warns about unsaved edits. Files and edits stay in memory. Downloads rasterize edited pages (up to 12 MP) and copy untouched pages where compatible; compatibility fallback rasterizes pages that cannot be copied. Rasterized pages lose searchable text, annotations and form interactivity. Original files are not overwritten. This is a visual editor, not a secure redaction or original PDF content-stream editor.
+
+Validation: native 2-page PDF replacement, bold, underline, highlight, undo/redo and navigation exercised in browser; image and image-only PDF OCR text replacement exported successfully; Poppler rendering visually inspected. Reopened native export confirmed two pages, no stale original text layer on edited page, and selectable source text on untouched page. Mobile width 390px fit verified.
