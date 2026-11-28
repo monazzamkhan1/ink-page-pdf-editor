@@ -31,5 +31,5 @@ fs.mkdirSync(path.join(out,'vendor'),{recursive:true});for(const file of ['pdf.m
 fs.cpSync(path.join(root,'vendor/ocr'),path.join(out,'vendor/ocr'),{recursive:true});
 fs.writeFileSync(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>`<url><loc>${base}${r}</loc></url>`).join('')+'</urlset>');
-fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({version:'2.6.0',built:new Date().toISOString(),routes:routes.length,ads:false}));
+fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({version:'2.7.0',built:new Date().toISOString(),routes:routes.length,ads:false}));
 console.log(`Built ${routes.length} static routes. PDF engines load only on tool routes. Ads disabled.`);
