@@ -7,7 +7,7 @@
    await script('/core.js');await script('/ocr.js');loader?.remove();document.body.classList.remove('engine-loading');return;
   }
   window.pdfjsLib=await import('/vendor/pdf.mjs');
-  if(document.body.dataset.tool==='edit-pdf'){await script('/vendor/pdf-lib.min.js');await script('/core.js');await script('/text-editor.js');loader?.remove();document.body.classList.remove('engine-loading');return;}
+  if(document.body.dataset.tool==='edit-pdf'){await script('/vendor/pdf-lib.min.js');await script('/core.js');await script('/text-style.js');await script('/text-editor.js');loader?.remove();document.body.classList.remove('engine-loading');return;}
   await script('/vendor/pdf-lib.min.js');
   for(const file of ['core.js','app.js','modern.js','toolkit.js'])await script('/'+file);
   if(document.body.dataset.tool==='pdf-ocr')await script('/ocr.js');
