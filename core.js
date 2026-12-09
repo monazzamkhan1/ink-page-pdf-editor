@@ -28,9 +28,9 @@
   function origin(view,p,ratio){const b=bounds(p,view,ratio);return {point:view.convertToPdfPoint(b.x*view.width,(b.y+b.h)*view.height),width:b.w*view.width,height:b.h*view.height,rotation:view.rotation};}
   function signatureType(b){if(b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47)return'png';if(b[0]===255&&b[1]===216)return'jpeg';if(String.fromCharCode(...b.slice(0,4))==='RIFF'&&String.fromCharCode(...b.slice(8,12))==='WEBP')return'webp';return null;}
   /** @param {File} file @param {boolean} pdfOnly */
-  async function validateFile(file,pdfOnly=false){
+  async function validateFile(file,pdfOnly=false,allowLarge=false){
     if(!file||file.size===0)throw Error('Choose a non-empty file.');
-    if(file.size>limits.fileBytes)throw Error('Each file must be 100 MB or smaller.');
+    if(!allowLarge&&file.size>limits.fileBytes)throw Error('Each file must be 100 MB or smaller.');
     const head=new Uint8Array(await file.slice(0,1024).arrayBuffer());
     const pdf=new TextDecoder('latin1').decode(head).includes('%PDF-');
     if(!pdf&&(pdfOnly||!signatureType(head)))throw Error(pdfOnly?'This file does not contain a valid PDF header.':'Choose a PDF, PNG, JPEG or WebP file.');

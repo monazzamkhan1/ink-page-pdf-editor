@@ -33,7 +33,7 @@ Serve dist/ with a static HTTP server that maps directory routes to index.html. 
 
 Visual signatures, text, date/checkmark and box marks are image overlays, not identity verification or certificate-based signatures. Editing may invalidate existing cryptographic signatures. Encrypted/incompatible PDFs may render as images: text and interactive fields flatten and completion reports this. Password-required files must first be opened and saved unlocked with their password. No password bypass, OCR, Word/Excel or form-filling feature is advertised.
 
-Compression uses JPEG page rendering, loses text selectability and may increase size. Page rendering is capped at 8 million pixels. Limits: 100 MB/file, 1500 pages, 400 MB merge workspace; practical memory limits can be lower on phones.
+Compression uses JPEG page rendering, loses text selectability and may increase size. Page rendering is capped at 8 million pixels. PDF merge has no configured per-file, total-input or page-count cap; browser memory, local storage and the PDF engines are the practical limits, which can be lower on phones. Other tools may have separate limits.
 
 PDF.js legacy baseline supports modern Chromium/Firefox and mostly Safari 18+. Only Chromium desktop/mobile-viewport tests actually performed are claimed; no physical iOS/Android or screen-reader certification.
 

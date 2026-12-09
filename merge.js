@@ -34,11 +34,10 @@ async function addFiles(files,tgt){
   let lastId=null;
   for(const f of files){
     try{
-      const kind=await InkCore.validateFile(f);const isPdf=kind==='pdf';
-      if([...M.src.values()].reduce((n,s)=>n+s.bytes.length,0)+f.size>InkCore.limits.totalBytes)throw new Error('Workspace limit is 400 MB. Download and remove unneeded items first.');
+      const kind=await InkCore.validateFile(f,false,true);const isPdf=kind==='pdf';
       if(!isPdf&&!/^image\//.test(f.type))throw new Error('unsupported file type');
       const s={id:nid('s'),name:f.name,mime:isPdf?'application/pdf':f.type,type:isPdf?'pdf':'img',bytes:new Uint8Array(await f.arrayBuffer())};
-      await hydrate(s);const n=isPdf?s.doc.numPages:1;if(n<1||flat().length+n>InkCore.limits.pages){await s.loadingTask?.destroy();M.src.delete(s.id);throw new Error('Use at most 1500 pages in a workspace.');}
+      await hydrate(s);const n=isPdf?s.doc.numPages:1;if(n<1){await s.loadingTask?.destroy();M.src.delete(s.id);throw new Error('This file has no pages.');}
       const pages=Array.from({length:n},(_,i)=>({id:nid('p'),s:s.id,i}));
       const b=tgt&&M.blocks.find(x=>x.id===tgt.b);
       if(b){b.pages.splice(tgt.at,0,...pages);tgt.at+=n;M.open.add(b.id);lastId=pages[n-1].id;}else M.blocks.push({id:nid('b'),name:base(f.name),pages});

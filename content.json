@@ -225,7 +225,7 @@
       },
       {
         "q": "What are the file limits?",
-        "a": "The configured limits are 100 MB per file, up to 1,500 pages and 400 MB of merge input. A device may run out of memory before reaching those limits, especially with scanned documents or high-resolution image exports. Work in smaller batches if necessary."
+        "a": "PDF merge has no configured per-file, total-input or page-count cap. Browser memory, local storage and device performance are the practical limits; very large jobs may need to be split into batches."
       },
       {
         "q": "Can I extract pages without changing their quality?",
@@ -402,7 +402,7 @@
       {
         "heading": "Large groups and safe cleanup",
         "paragraphs": [
-          "The configured merge input limit is 400 MB, with a 100 MB per-file limit and a 1,500-page limit. Browser memory can still run out on smaller inputs, especially with large scans. Close unnecessary tabs or split a very large job into smaller batches if processing stalls.",
+          "PDF merge has no configured per-file, total-input or page-count cap. Browser memory, local storage and device performance are the practical limits. Close unnecessary tabs or split a very large job into batches if processing stalls.",
           "Remove everything clears the saved merge workspace; it is not required to retry a download. Keep originals and completed downloads separately. On a shared device, clear the retained merge files when you have finished."
         ]
       }
