@@ -29,6 +29,7 @@ page('/404','Page not found','Find your way back to Ink & Page PDF Tools.',`<div
 for(const file of ['style.css','studio.css','site.js','boot.js','core.js','app.js','merge.js','modern.js','toolkit.js','ocr.js','text-editor.js','text-style.js','favicon.svg','social-card.svg','ads-config.js','ads-slot.js'])fs.copyFileSync(path.join(root,file),path.join(out,file));
 fs.mkdirSync(path.join(out,'vendor'),{recursive:true});for(const file of ['pdf.mjs','pdf.worker.mjs','pdf-lib.min.js','jszip.min.js','pdfjs-LICENSE.txt','pdf-lib-LICENSE.md','jszip-LICENSE.md'])fs.copyFileSync(path.join(root,'vendor',file),path.join(out,'vendor',file));
 fs.cpSync(path.join(root,'vendor/ocr'),path.join(out,'vendor/ocr'),{recursive:true});
+fs.copyFileSync(path.join(root,'app-ads.txt'),path.join(out,'app-ads.txt'));
 fs.writeFileSync(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>`<url><loc>${base}${r}</loc></url>`).join('')+'</urlset>');
 fs.writeFileSync(path.join(out,'build-info.json'),JSON.stringify({version:'2.8.0',built:new Date().toISOString(),routes:routes.length,ads:false}));
